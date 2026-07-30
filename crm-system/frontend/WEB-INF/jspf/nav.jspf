@@ -1,0 +1,26 @@
+<div class="sidebar">
+  <a class="brand" href="dashboard"><i class="bi bi-people-fill"></i> CRM System</a>
+  <a href="dashboard"><i class="bi bi-grid"></i> Dashboard</a>
+  <a href="customers"><i class="bi bi-person-lines-fill"></i> Customers</a>
+  <a href="products"><i class="bi bi-box-seam"></i> Products</a>
+  <a href="sales"><i class="bi bi-cart-check"></i> Sales</a>
+  <a href="complaints"><i class="bi bi-chat-square-text"></i> Complaints</a>
+  <a href="reports"><i class="bi bi-bar-chart"></i> Reports</a>
+  <% if (currentUser != null && "ADMIN".equals(currentUser.getRole())) { %>
+    <a href="employees"><i class="bi bi-person-gear"></i> Employees</a>
+  <% } %>
+  <a href="logout" class="mt-auto"><i class="bi bi-box-arrow-left"></i> Logout</a>
+</div>
+
+<main class="content">
+  <nav class="navbar bg-white border-bottom mb-4 px-3 rounded shadow-sm">
+    <span class="fw-semibold">Customer Relationship Management</span>
+    <span><i class="bi bi-person-circle"></i> <%= currentUser.getName() %> (<%= currentUser.getRole() %>)</span>
+  </nav>
+
+  <% if (flash != null) { %>
+    <div class="alert alert-<%= flashType %> alert-dismissible fade show">
+      <%= flash %>
+      <button class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <% } %>
